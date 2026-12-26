@@ -1,0 +1,376 @@
+// Mirrored cross section.  The arch and wheel use concentric radii.
+let u: u64 = z
+if z > 25 { u = 51 - z }
+let axle: u64 = 21
+if x > 54 { axle = 87 }
+let dx: u64 = 0
+if x >= axle { dx = x - axle } else { dx = axle - x }
+let dy: u64 = 0
+if y >= 10 { dy = y - 10 } else { dy = 10 - y }
+let rr: u64 = dx * dx + dy * dy
+let blue: u64 = 0x125add
+let clearcoat: u64 = 0x2283fa
+let glint: u64 = 0x56acff
+let cobalt: u64 = 0x103bb1
+let marine: u64 = 0x102776
+let seam: u64 = 0x0b2050
+let butter: u64 = 0xffec98
+let gold: u64 = 0xf8cb57
+let whitegold: u64 = 0xfff7c5
+let vent: u64 = 0x070f1e
+let carbon: u64 = 0x151f33
+let fin: u64 = 0x303e56
+let stripe: u64 = 0
+if u >= 21 && u <= 24 { stripe = 1 }
+
+// Bowed plan profile, front and rear rolled under the body.
+let nose: u64 = 1
+let tail: u64 = 110
+if u < 18 {
+    let bow: u64 = 18 - u
+    nose = nose + bow * bow / 28
+    tail = tail - bow * bow / 44
+}
+let waist: u64 = 2
+if dx >= 12 { waist = 3 }
+if dx >= 19 { waist = 4 }
+if dx >= 27 { waist = 5 }
+if x > 68 && x < 76 { waist = 3 }
+if x > 77 && x < 96 { waist = 1 }
+if x > 99 { waist = 3 }
+let edge: u64 = waist
+if y <= 8 && dx > 12 { edge = edge + 1 }
+if x > 42 && x < 64 && y >= 9 && y <= 12 { edge = waist + 1 }
+if x > 62 && x < 75 && y >= 9 && y <= 14 { edge = waist + 1 }
+if x > 63 && x < 75 && y >= 15 { edge = waist }
+if rr <= 155 { edge = 1 }
+
+// Bonnet, flowing shoulders, and rear haunches.
+let deck: u64 = 12
+if x <= 36 { deck = 12 + (x + 2) / 6 }
+if x > 36 && x <= 58 { deck = 18 }
+if x > 58 && x <= 75 { deck = 19 }
+if x > 75 { deck = 20 }
+if x > 105 { deck = 19 }
+let fender: u64 = 19
+if x < 22 { fender = 24 - (dx * dx + 18) / 36 }
+if x >= 22 && x < 40 { fender = 24 - (dx * dx + 26) / 56 }
+if x > 54 { fender = 20 }
+if x > 68 && x < 88 { fender = 24 - (dx * dx + 38) / 80 }
+if x > 87 { fender = 24 - (dx * dx + 49) / 100 }
+if fender < deck { fender = deck }
+let h: u64 = fender
+if u >= 9 && u < 16 {
+    h = deck + ((fender - deck) * (16 - u) + 4) / 8
+}
+if u >= 16 { h = deck }
+if u <= waist { h = fender - 2 }
+if u == waist + 1 { h = fender - 1 }
+if u <= 3 && h < 22 && dx <= 6 { h = 22 }
+if x > 10 && x < 34 && u >= 19 { h = h + 1 }
+if x >= 105 && x < 109 { h = h + (x - 104) / 2 }
+if x >= 109 { h = h + 2 }
+
+// Undertray and sill, with a recessed wheel housing.
+if x >= nose && x <= tail && y >= 3 && y <= 6 && u >= 5 { c = carbon }
+if x >= nose && x <= tail && u >= edge && y >= 5 && y <= h {
+    c = blue
+    if y < 10 { c = cobalt }
+    if y < 7 { c = marine }
+    if y >= h { c = clearcoat }
+    if y + 1 == h && u <= waist + 1 { c = clearcoat }
+    if y == h && u == waist + 2 { c = glint }
+    if y == h && u == 8 && dx <= 14 { c = glint }
+    if y == h && x >= 11 && x < 34 && u == 19 { c = glint }
+    if y == h && u == 14 && x >= 9 && x < 36 { c = cobalt }
+    if y + 1 >= h && stripe == 1 && x < 107 { c = butter }
+    if x < 36 && u == 20 && y == h { c = blue }
+    if x < 36 && u == 21 && y == h { c = whitegold }
+
+    // Side spear, door shuts, flush latch.
+    if x >= 33 && x <= 75 && u <= 8 {
+        let crease: u64 = 16
+        if x > 49 { crease = 15 }
+        if x >= 62 { crease = 15 + (x - 62) / 3 }
+        if y == crease { c = clearcoat }
+        if y + 1 == crease { c = cobalt }
+        let frontcut: u64 = 40
+        if y < 13 { frontcut = 40 + (13 - y) / 3 }
+        let backcut: u64 = 69
+        if y < 16 { backcut = 69 - (16 - y) / 2 }
+        if y >= 7 && y <= 19 && (x == frontcut || x == backcut) { c = seam }
+        if y == 7 && x > 41 && x < 65 { c = seam }
+        if x >= 62 && x <= 65 && y == 17 { c = seam }
+        if x >= 63 && x <= 65 && y == 18 { c = glint }
+        if x >= 34 && x <= 38 && y >= 10 && y <= 15 {
+            if x + y / 3 >= 38 && x + y / 3 <= 41 {
+                c = vent
+                if y == 11 || y == 13 { c = fin }
+            }
+        }
+        if x >= 66 && x <= 74 && y >= 7 && y <= 16 {
+            if x > backcut && x + y >= 75 && x + y <= 89 {
+                c = vent
+                if x == 74 || y == 7 || x == 72 { c = fin }
+                if x + y == 89 { c = marine }
+            }
+        }
+        if y >= 6 && y <= 14 && x > 38 && x <= 69 {
+            if x >= 51 + y && x <= 62 + y / 2 { c = cobalt }
+            if x == 50 + y { c = clearcoat }
+        }
+    }
+
+    // Recessed heat extractors beside the two bonnet stripes.
+    if x >= 15 && x <= 27 && u >= 14 && u <= 17 && y + 1 >= h {
+        if x + u >= 31 && x + u <= 43 {
+            c = vent
+            if y == h { c = 0 }
+            if x == 17 || x == 20 || x == 23 || x == 26 { c = fin }
+            if u == 17 { c = seam }
+        }
+    }
+    if x >= 93 && x <= 103 && u >= 13 && u <= 17 && y == h {
+        c = vent
+        if x % 3 == 0 { c = fin }
+    }
+
+    // Wide central grille, angular ducts and narrow painted bridge.
+    if x <= nose + 3 {
+        if y <= 11 { c = cobalt }
+        if y == 11 { c = blue }
+        if y == 12 { c = clearcoat }
+        if y >= 11 && stripe == 1 { c = butter }
+        if y >= 5 && y <= 10 && u >= 10 + y / 3 {
+            c = vent
+            if y >= 6 && y < 10 && (u + y) % 3 == 1 { c = 0x263449 }
+            if x == nose { c = 0 }
+            if x == nose && u == 10 + y / 3 { c = clearcoat }
+            if y == 5 || y == 10 { c = carbon }
+        }
+        if u >= 4 && u < 12 && y >= 6 && y <= 10 && u + y <= 20 {
+            c = vent
+            if x == nose { c = 0 }
+            if y == 7 || y == 9 { c = fin }
+        }
+        if u >= 4 && u <= 11 && y == 5 { c = butter }
+        if u + y == 21 && u < 12 && y >= 7 && y <= 10 { c = clearcoat }
+    }
+    // Swept lamp pods with twin white blades, ice-blue projectors and indicators.
+    if u >= 4 && u <= 13 && x <= nose + 4 && y >= 12 {
+        if x + u <= 17 && y + 3 >= h {
+            c = vent
+            if y == h && x == nose + 4 { c = fin }
+            if u >= 5 && u <= 12 {
+                if x == nose && y + 2 == h { c = 0x85ddff }
+                if x == nose && y + 1 >= h { c = 0xf7fcff }
+                if x == nose + 2 && y + 1 >= h && u <= 10 { c = 0x75caff }
+                if x == nose + 3 && y == h && u <= 10 { c = 0xf7fcff }
+            }
+            if u == 4 && x <= nose + 1 && y + 1 >= h { c = gold }
+        }
+    }
+
+    // Smoked rear fascia with a wraparound red light bar.
+    if x + 2 >= tail {
+        if y >= 14 && y <= 17 && u >= 4 {
+            c = vent
+            if y == 16 { c = 0xff3140 }
+            if y == 16 && u <= 15 { c = 0xff8c72 }
+            if y == 15 && u <= 14 { c = 0xf31b35 }
+            if y == 17 && u <= 14 { c = 0xab1028 }
+            if y == 15 && u >= 16 && u <= 18 { c = 0xffefdf }
+            if u == 7 || u == 11 { c = vent }
+        }
+        if y == 13 { c = clearcoat }
+        if y <= 11 && u >= 5 { c = carbon }
+        if y >= 8 && y <= 10 && u >= 12 {
+            c = vent
+            if (u + y) % 3 == 0 { c = fin }
+            if x == tail && y == 9 && u <= 22 { c = 0 }
+            if y == 9 && u >= 23 { c = 0xab1028 }
+        }
+        if y == 12 && u >= 5 && u <= 11 { c = butter }
+        if y <= 6 && u >= 12 && u % 4 == 0 { c = 0x435572 }
+        if y == 6 && u >= 12 && u % 4 > 0 { c = vent }
+    }
+}
+
+// Front splitter and swept side skirts.
+if x <= 12 && x + 1 >= nose && u >= 2 {
+    if y == 3 { c = carbon }
+    if y == 4 {
+        c = marine
+        if u < 13 { c = gold }
+        if u >= 13 && u <= 15 { c = cobalt }
+    }
+}
+if x >= 32 && x <= 76 && u >= 3 && u <= 8 {
+    if y == 3 { c = carbon }
+    if y == 4 { c = marine }
+    if y == 5 { c = blue }
+    if x >= 36 && x <= 71 && y == 5 { c = gold }
+    if x >= 36 && x <= 71 && y == 6 { c = butter }
+    if x >= 60 && x <= 71 && y >= 6 && y <= 13 {
+        if x >= 56 + y && x <= 59 + y { c = butter }
+        if x == 56 + y { c = whitegold }
+        if x == 59 + y { c = gold }
+    }
+}
+if x >= 98 && x <= tail && u >= 3 && y >= 3 && y <= 4 {
+    c = carbon
+    if u % 4 == 0 { c = fin }
+}
+
+// Inclined windshield, canopy and fastback.
+if y >= 19 && y <= 33 {
+    let rise: u64 = y - 19
+    let glassedge: u64 = 6 + (rise * 4 + 3) / 11
+    let sweep: u64 = 0
+    if u < 17 { sweep = (17 - u) * (17 - u) / 27 }
+    let front: u64 = 34 + (rise * 15 + 3) / 11 + sweep
+    let rear: u64 = 95 - (rise * 19 + 4) / 11 - sweep
+    if y >= 32 {
+        glassedge = 11
+        front = 54 + sweep
+        rear = 72 - sweep
+    }
+    if y == 33 {
+        glassedge = 14
+        front = 57 + sweep
+        rear = 69 - sweep
+    }
+    if u >= glassedge && x >= front && x <= rear && y > h {
+        c = blue
+        let window: u64 = 0
+        if y <= 30 && u >= glassedge + 2 {
+            if x <= front + 5 { window = 1 }
+            if x + 6 >= rear { window = 2 }
+        }
+        if u < glassedge + 2 && y >= 20 && y <= 29 && x >= front + 3 {
+            if x + rise <= 83 && x + 3 <= rear {
+                window = 3
+                if y == 20 && x > 67 { window = 0 }
+                if y == 21 && x > 73 { window = 0 }
+                if y == 22 && x > 78 { window = 0 }
+            }
+        }
+        if window == 1 || window == 2 {
+            c = 0x102342
+            if y >= 22 { c = 0x173558 }
+            if y >= 25 { c = 0x204870 }
+            if y >= 29 { c = 0x2d5c86 }
+            if u + rise >= 20 && u + rise <= 22 { c = 0x356898 }
+            if u + rise == 23 { c = 0x5695c3 }
+            if u + rise == 26 { c = 0x37668c }
+            if u == glassedge + 2 || y == 19 || y == 30 { c = seam }
+            if window == 2 && y < 23 { c = 0x13253c }
+        }
+        if window == 3 {
+            c = 0x102441
+            if y >= 23 { c = 0x153154 }
+            if y >= 27 { c = 0x20456d }
+            if x >= 38 + y && x <= 44 + y { c = 0x26517a }
+            if x == 37 + y { c = 0x3d6b94 }
+            if x == 69 || x == 70 { c = carbon }
+            if x == front + 3 || x + rise == 83 || y == 20 || y == 29 { c = vent }
+        }
+        if window == 0 {
+            if x <= front + 1 || u == glassedge + 1 { c = clearcoat }
+            if y >= 31 { c = clearcoat }
+            if y >= 31 && u == glassedge { c = glint }
+            if y >= 31 && stripe == 1 { c = butter }
+            if y == 33 && stripe == 1 { c = whitegold }
+        }
+    }
+}
+
+// Mirrors on dark stalks and a small Kamm lip.
+if x >= 42 && x <= 44 && u >= 2 && u <= 7 && y == 21 { c = carbon }
+if x >= 41 && x <= 45 && u <= 4 && y >= 22 && y <= 23 {
+    if u > 0 || (x >= 42 && x <= 44) {
+        c = butter
+        if y == 22 { c = gold }
+        if x == 45 { c = 0x88b8d1 }
+        if x == 45 && u == 4 { c = carbon }
+    }
+}
+if x >= 106 && x <= 111 && u >= 5 && x <= tail + 1 {
+    if y == 21 && x <= tail { c = blue }
+    if y == 22 && x <= tail { c = cobalt }
+    if y == 22 && x == 106 { c = clearcoat }
+    if y == 22 && x + 1 >= tail { c = carbon }
+    if y == 23 && x + 1 >= tail {
+        c = carbon
+        if x == tail { c = butter }
+        if u == 5 || u == 6 { c = blue }
+    }
+}
+// Two polished exhaust cannons.
+if x >= 103 && x <= 110 && u <= 12 && y <= 10 {
+    let ex: u64 = 0
+    let ey: u64 = 0
+    if u >= 8 { ex = u - 8 } else { ex = 8 - u }
+    if y >= 7 { ey = y - 7 } else { ey = 7 - y }
+    let pipe: u64 = ex * ex + ey * ey
+    if pipe <= 5 {
+        c = 0x8397ab
+        if y > 7 { c = 0xdce5f3 }
+        if pipe <= 2 { c = vent }
+    }
+}
+
+// Rolled fender lips and shadowed wheel houses.
+if rr <= 155 && rr >= 126 && y >= 5 && u >= 1 && u <= 3 {
+    c = blue
+    if rr >= 144 { c = clearcoat }
+    if rr <= 132 { c = marine }
+}
+if rr < 126 && u <= 10 {
+    c = 0
+    if u >= 9 && y >= 4 { c = vent }
+}
+// Low profile tires, turned rims, brake discs and five machined spokes.
+if rr <= 108 && u >= 2 && u <= 10 {
+    c = 0x111723
+    if rr >= 94 {
+        c = 0x202938
+        if u == 4 || u == 7 { c = 0x101623 }
+        if u == 2 || u == 10 { c = 0x0b101b }
+    }
+    if rr >= 72 && rr <= 81 && u == 2 { c = 0x28303f }
+    if rr <= 58 && u <= 4 {
+        c = vent
+        if u == 4 && rr <= 36 {
+            c = 0x354256
+            if (dx + dy) % 3 == 0 { c = carbon }
+        }
+        if x >= axle + 3 && dx <= 5 && dy <= 3 && u >= 3 { c = gold }
+        if rr >= 44 {
+            c = 0x8095ab
+            if y >= 10 { c = 0xeaf2fa }
+            if rr <= 46 { c = 0x526986 }
+        }
+        if rr < 44 && u == 2 { c = 0 }
+        if rr < 44 && u == 3 { c = 0 }
+        if rr < 44 && u == 3 && dx >= 3 && dx <= 5 && dy <= 3 && x > axle { c = gold }
+        let spoke: u64 = 0
+        if y >= 10 {
+            if dx == 0 { spoke = 1 }
+            if dx == 1 && dy >= 5 { spoke = 2 }
+            if dy == (dx + 1) / 3 { spoke = 1 }
+            if dx >= 4 && dy == 1 + dx / 3 { spoke = 2 }
+        }
+        if y < 10 {
+            if dx == (3 * dy + 1) / 4 { spoke = 1 }
+            if dx == 1 + (3 * dy + 1) / 4 { spoke = 2 }
+        }
+        if spoke > 0 && rr <= 48 {
+            c = 0xf2f6ff
+            if spoke == 2 { c = 0x95a9bd }
+        }
+        if rr <= 5 { c = 0x70849e }
+        if rr <= 2 { c = carbon }
+        if rr == 0 { c = butter }
+    }
+}

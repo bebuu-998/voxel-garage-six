@@ -1,0 +1,73 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "history": [
+    {
+      "input_tokens": 15129,
+      "cached_input_tokens": 11392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 68,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 15197
+    },
+    {
+      "input_tokens": 31099,
+      "cached_input_tokens": 26421,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 604,
+      "reasoning_output_tokens": 494,
+      "total_tokens": 31703
+    },
+    {
+      "input_tokens": 47691,
+      "cached_input_tokens": 42388,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7184,
+      "reasoning_output_tokens": 2340,
+      "total_tokens": 54875
+    },
+    {
+      "input_tokens": 70975,
+      "cached_input_tokens": 58977,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7251,
+      "reasoning_output_tokens": 2340,
+      "total_tokens": 78226
+    },
+    {
+      "input_tokens": 95170,
+      "cached_input_tokens": 82258,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9679,
+      "reasoning_output_tokens": 2865,
+      "total_tokens": 104849
+    },
+    {
+      "input_tokens": 121817,
+      "cached_input_tokens": 106450,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9718,
+      "reasoning_output_tokens": 2875,
+      "total_tokens": 131535
+    },
+    {
+      "input_tokens": 148616,
+      "cached_input_tokens": 133094,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9741,
+      "reasoning_output_tokens": 2875,
+      "total_tokens": 158357
+    },
+    {
+      "input_tokens": 175613,
+      "cached_input_tokens": 159890,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10206,
+      "reasoning_output_tokens": 3308,
+      "total_tokens": 185819
+    }
+  ],
+  "status": "task_complete",
+  "started_utc": "2026-12-26T11:03:37.593Z",
+  "ended_utc": "2026-12-26T11:06:59.413Z"
+}
