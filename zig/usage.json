@@ -1,0 +1,153 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "history": [
+    {
+      "input_tokens": 15069,
+      "cached_input_tokens": 14969,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 65,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 15134
+    },
+    {
+      "input_tokens": 31057,
+      "cached_input_tokens": 29938,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1353,
+      "reasoning_output_tokens": 1253,
+      "total_tokens": 32410
+    },
+    {
+      "input_tokens": 48504,
+      "cached_input_tokens": 45848,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1812,
+      "reasoning_output_tokens": 1645,
+      "total_tokens": 50316
+    },
+    {
+      "input_tokens": 66451,
+      "cached_input_tokens": 63292,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3516,
+      "reasoning_output_tokens": 1664,
+      "total_tokens": 69967
+    },
+    {
+      "input_tokens": 86126,
+      "cached_input_tokens": 81236,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5233,
+      "reasoning_output_tokens": 1711,
+      "total_tokens": 91359
+    },
+    {
+      "input_tokens": 107542,
+      "cached_input_tokens": 100908,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7308,
+      "reasoning_output_tokens": 1726,
+      "total_tokens": 114850
+    },
+    {
+      "input_tokens": 131057,
+      "cached_input_tokens": 122321,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7375,
+      "reasoning_output_tokens": 1759,
+      "total_tokens": 138432
+    },
+    {
+      "input_tokens": 154712,
+      "cached_input_tokens": 145833,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7408,
+      "reasoning_output_tokens": 1759,
+      "total_tokens": 162120
+    },
+    {
+      "input_tokens": 178524,
+      "cached_input_tokens": 169469,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7472,
+      "reasoning_output_tokens": 1759,
+      "total_tokens": 185996
+    },
+    {
+      "input_tokens": 203244,
+      "cached_input_tokens": 193265,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8229,
+      "reasoning_output_tokens": 2427,
+      "total_tokens": 211473
+    },
+    {
+      "input_tokens": 233383,
+      "cached_input_tokens": 217982,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8294,
+      "reasoning_output_tokens": 2436,
+      "total_tokens": 241677
+    },
+    {
+      "input_tokens": 263599,
+      "cached_input_tokens": 248118,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10153,
+      "reasoning_output_tokens": 2445,
+      "total_tokens": 273752
+    },
+    {
+      "input_tokens": 295698,
+      "cached_input_tokens": 278254,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10194,
+      "reasoning_output_tokens": 2452,
+      "total_tokens": 305892
+    },
+    {
+      "input_tokens": 327948,
+      "cached_input_tokens": 310350,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10217,
+      "reasoning_output_tokens": 2452,
+      "total_tokens": 338165
+    },
+    {
+      "input_tokens": 360441,
+      "cached_input_tokens": 342597,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11214,
+      "reasoning_output_tokens": 2969,
+      "total_tokens": 371655
+    },
+    {
+      "input_tokens": 393955,
+      "cached_input_tokens": 375087,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11246,
+      "reasoning_output_tokens": 2969,
+      "total_tokens": 405201
+    },
+    {
+      "input_tokens": 427614,
+      "cached_input_tokens": 408598,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11269,
+      "reasoning_output_tokens": 2969,
+      "total_tokens": 438883
+    },
+    {
+      "input_tokens": 462140,
+      "cached_input_tokens": 442254,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11292,
+      "reasoning_output_tokens": 2969,
+      "total_tokens": 473432
+    }
+  ],
+  "status": "task_complete",
+  "started_utc": "2026-12-26T11:07:06.251Z",
+  "ended_utc": "2026-12-26T11:11:50.632Z"
+}

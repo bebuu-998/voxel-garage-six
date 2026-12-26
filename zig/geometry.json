@@ -1,0 +1,18 @@
+{
+  "voxels": 109960,
+  "colors": 45,
+  "faces": 28056,
+  "grid_sha256": "bbfba6581d7c3657930115c6aa3cdcad7c8d6bcc14f036f892dfba11e5cccc8a",
+  "bounds": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      111,
+      35,
+      51
+    ]
+  ]
+}

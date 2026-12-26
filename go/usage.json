@@ -1,0 +1,89 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "history": [
+    {
+      "input_tokens": 15126,
+      "cached_input_tokens": 15029,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 65,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 15191
+    },
+    {
+      "input_tokens": 31088,
+      "cached_input_tokens": 30058,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 122,
+      "reasoning_output_tokens": 23,
+      "total_tokens": 31210
+    },
+    {
+      "input_tokens": 47275,
+      "cached_input_tokens": 46017,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7120,
+      "reasoning_output_tokens": 2331,
+      "total_tokens": 54395
+    },
+    {
+      "input_tokens": 70572,
+      "cached_input_tokens": 62201,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 7203,
+      "reasoning_output_tokens": 2343,
+      "total_tokens": 77775
+    },
+    {
+      "input_tokens": 94796,
+      "cached_input_tokens": 85495,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10085,
+      "reasoning_output_tokens": 3007,
+      "total_tokens": 104881
+    },
+    {
+      "input_tokens": 121926,
+      "cached_input_tokens": 109716,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10133,
+      "reasoning_output_tokens": 3027,
+      "total_tokens": 132059
+    },
+    {
+      "input_tokens": 149214,
+      "cached_input_tokens": 136843,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10161,
+      "reasoning_output_tokens": 3027,
+      "total_tokens": 159375
+    },
+    {
+      "input_tokens": 177019,
+      "cached_input_tokens": 164128,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11503,
+      "reasoning_output_tokens": 3564,
+      "total_tokens": 188522
+    },
+    {
+      "input_tokens": 206277,
+      "cached_input_tokens": 191930,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11531,
+      "reasoning_output_tokens": 3564,
+      "total_tokens": 217808
+    },
+    {
+      "input_tokens": 236407,
+      "cached_input_tokens": 221185,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11561,
+      "reasoning_output_tokens": 3572,
+      "total_tokens": 247968
+    }
+  ],
+  "status": "task_complete",
+  "started_utc": "2026-12-26T11:08:11.152Z",
+  "ended_utc": "2026-12-26T11:12:04.309Z"
+}
