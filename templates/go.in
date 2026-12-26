@@ -1,0 +1,21 @@
+package main
+
+import ("os"; "unsafe")
+
+var voxels [112*38*52]uint64
+func main() {
+    index := 0
+    for y := uint64(0); y<38; y++ {
+        for z := uint64(0); z<52; z++ {
+            for x := uint64(0); x<112; x++ {
+                var c uint64
+BODY
+                voxels[index] = c
+                index++
+            }
+        }
+    }
+    buf := unsafe.Slice((*byte)(unsafe.Pointer(&voxels[0])),len(voxels)*8)
+    if n,err:=os.Stdout.Write(buf); err!=nil || n!=len(buf) { os.Exit(1) }
+}
+

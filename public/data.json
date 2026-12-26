@@ -1,0 +1,265 @@
+{
+  "builds": [
+    {
+      "id": "rattle",
+      "name": "Rattle",
+      "ext": "rt",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "agent_s": 201.82,
+      "input_tokens": 175613,
+      "cached_input_tokens": 159890,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10206,
+      "reasoning_output_tokens": 3308,
+      "total_tokens": 185819,
+      "code_tokens": 4946,
+      "executable_tokens": 5177,
+      "guide_tokens": 703,
+      "lines": 293,
+      "file_lines": 318,
+      "success": 2,
+      "checks": 2,
+      "voxels": 106812,
+      "colors": 130,
+      "faces": 25596,
+      "grid_sha256": "a6f3ba2892873a6394bea191f5ce5f1ab3196386128ffd47607a43fd2f1ef934",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          110,
+          35,
+          51
+        ]
+      ],
+      "creative_q1": 14.373881,
+      "creative_ms": 15.930668,
+      "creative_q3": 19.225645,
+      "control_q1": 10.294001,
+      "control_ms": 11.162708,
+      "control_q3": 12.434181
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "ext": "rs",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "agent_s": 254.824,
+      "input_tokens": 351609,
+      "cached_input_tokens": 335822,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11468,
+      "reasoning_output_tokens": 4074,
+      "total_tokens": 363077,
+      "code_tokens": 4859,
+      "executable_tokens": 5099,
+      "guide_tokens": 698,
+      "lines": 309,
+      "file_lines": 329,
+      "success": 3,
+      "checks": 3,
+      "voxels": 101858,
+      "colors": 53,
+      "faces": 25570,
+      "grid_sha256": "631c0c416d9576b328cb697c6d06d33b25ad101ff452ede27abda505d8fd40d9",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          111,
+          32,
+          51
+        ]
+      ],
+      "creative_q1": 17.52836,
+      "creative_ms": 19.669693,
+      "creative_q3": 22.667209,
+      "control_q1": 15.117312,
+      "control_ms": 17.112983,
+      "control_q3": 18.994508
+    },
+    {
+      "id": "blood",
+      "name": "Blood",
+      "ext": "blood",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "agent_s": 262.441,
+      "input_tokens": 380579,
+      "cached_input_tokens": 360779,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11793,
+      "reasoning_output_tokens": 3432,
+      "total_tokens": 392372,
+      "code_tokens": 4950,
+      "executable_tokens": 5249,
+      "guide_tokens": 703,
+      "lines": 350,
+      "file_lines": 376,
+      "success": 3,
+      "checks": 3,
+      "voxels": 103528,
+      "colors": 50,
+      "faces": 25306,
+      "grid_sha256": "d1215418ba79fa20dc18e32325e5dc70b16850d401f9a0128dc6f7f04008cfe3",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          111,
+          33,
+          51
+        ]
+      ],
+      "creative_q1": 17.768062,
+      "creative_ms": 19.49155,
+      "creative_q3": 22.932863,
+      "control_q1": 16.024456,
+      "control_ms": 17.83037,
+      "control_q3": 20.609841
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "ext": "zig",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "agent_s": 284.381,
+      "input_tokens": 462140,
+      "cached_input_tokens": 442254,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11292,
+      "reasoning_output_tokens": 2969,
+      "total_tokens": 473432,
+      "code_tokens": 4956,
+      "executable_tokens": 5292,
+      "guide_tokens": 710,
+      "lines": 232,
+      "file_lines": 256,
+      "success": 3,
+      "checks": 3,
+      "voxels": 109960,
+      "colors": 45,
+      "faces": 28056,
+      "grid_sha256": "bbfba6581d7c3657930115c6aa3cdcad7c8d6bcc14f036f892dfba11e5cccc8a",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          111,
+          35,
+          51
+        ]
+      ],
+      "creative_q1": 17.797804,
+      "creative_ms": 20.358961,
+      "creative_q3": 24.755174,
+      "control_q1": 16.253562,
+      "control_ms": 17.838967,
+      "control_q3": 19.892159
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "ext": "cpp",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "agent_s": 245.644,
+      "input_tokens": 295430,
+      "cached_input_tokens": 278997,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12129,
+      "reasoning_output_tokens": 3358,
+      "total_tokens": 307559,
+      "code_tokens": 5832,
+      "executable_tokens": 6144,
+      "guide_tokens": 708,
+      "lines": 322,
+      "file_lines": 347,
+      "success": 3,
+      "checks": 3,
+      "voxels": 105642,
+      "colors": 107,
+      "faces": 29554,
+      "grid_sha256": "a960233a3ef6375bb5f7db5978c6c80891254ea41a29c8b6dc1270bac7d6c93d",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          111,
+          32,
+          51
+        ]
+      ],
+      "creative_q1": 21.285318,
+      "creative_ms": 23.368764,
+      "creative_q3": 27.156399,
+      "control_q1": 17.249748,
+      "control_ms": 18.883623,
+      "control_q3": 21.954379
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "ext": "go",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "agent_s": 233.157,
+      "input_tokens": 236407,
+      "cached_input_tokens": 221185,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11561,
+      "reasoning_output_tokens": 3572,
+      "total_tokens": 247968,
+      "code_tokens": 4972,
+      "executable_tokens": 5247,
+      "guide_tokens": 699,
+      "lines": 347,
+      "file_lines": 387,
+      "success": 3,
+      "checks": 3,
+      "voxels": 104476,
+      "colors": 53,
+      "faces": 27452,
+      "grid_sha256": "9b62b3d30d32b6f83381a8110e3a9de691a16f29eba7f029ee026ff9f7b2e790",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          111,
+          33,
+          51
+        ]
+      ],
+      "creative_q1": 22.592147,
+      "creative_ms": 24.960812,
+      "creative_q3": 28.698888,
+      "control_q1": 18.895761,
+      "control_ms": 20.097262,
+      "control_q3": 24.652404
+    }
+  ],
+  "brief": "Create a striking, highly detailed 3D pixel-art model of an original blue sports car with light buttery yellow accents. Make a beautiful, cohesive, convincingly proportioned low and wide performance coupe with a sculpted silhouette. It must read clearly at thumbnail size and reward zooming in from any angle. Include four round tires with detailed alloy wheels and wheel arches, rich blue bodywork with clearly visible pale yellow secondary detailing, shaped hood and bumpers, front lights, grille and intakes, mirrors, tinted glass with reflections, doors, rear lights, exhausts and signature details of your choice. Aim for premium hand-crafted voxel art. Give it personality. No ground, text, brand or background.\n\nWrite your own procedural geometry and color logic in the assigned language only. No outside assets, helper generators, web, other agents or other folders. You are given identical empty grid, loop and I/O facilities plus your language guide below. All design decisions are yours.\nDimensions X=112 length, Y=38 height, Z=52 width. Cell indices start at 0. The nose points toward x=0. Roof toward +y. Ground touches y=0. z=0 is the near side. Center across z between 25 and 26. The camera sees the front, near side and top. Fill most of the grid with the car, keep it in bounds and symmetric as appropriate. Use a few deliberate shades per material, no outlines around individual cubes. Color is opaque 0xRRGGBB, 0 means empty. No lighting engine needed. Return each cell's color by setting c. The supplied loop visits every cell exactly once. Your snippet runs independently per cell. No I/O, new functions, allocation, external files, or modifications of coordinates. Local arithmetic, comments, logic and loops are fine.\n\nRead and write only in your own folder. Use the provided check command from the workspace root to compile, run and generate your own preview. Inspect preview.png via view_image and refine as needed. Up to three successful preview builds and two extra compiler error repairs are allowed. Finish with a successful check on your final code. Leave your preferred final design in the specified file. No extra files. Respond with a short sentence when done.\n",
+  "processor": "AMD Ryzen 5 5625U with Radeon Graphics",
+  "control_sha256": "0901e96f38c58d4e299533102fd77f83b727efeb5cdd311a29badf1263b1da33"
+}

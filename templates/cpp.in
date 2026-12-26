@@ -1,0 +1,22 @@
+using uint64_t = unsigned long long;
+extern "C" long write(int, const void*, unsigned long);
+static uint64_t voxels[112*38*52];
+int main() {
+    uint64_t index = 0;
+    for (uint64_t y=0; y<38; ++y) {
+        for (uint64_t z=0; z<52; ++z) {
+            for (uint64_t x=0; x<112; ++x) {
+                uint64_t c = 0;
+BODY
+                voxels[index++] = c;
+            }
+        }
+    }
+    unsigned long offset=0;
+    while (offset < sizeof(voxels)) {
+        long n=write(1,reinterpret_cast<const char*>(voxels)+offset,sizeof(voxels)-offset);
+        if(n<=0) return 1;
+        offset+=n;
+    }
+}
+

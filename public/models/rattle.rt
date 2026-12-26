@@ -1,0 +1,337 @@
+use std::io::{self,Write};
+fn main() {
+    let mut voxels = Vec::with_capacity(1770496);
+    let mut y = 0usize;
+    while y < 38 {
+        let mut z = 0usize;
+        while z < 52 {
+            let mut x = 0usize;
+            while x < 112 {
+                let mut c: usize = 0;
+                // Fold across the longitudinal center line.
+                let mut u: usize = z;
+                if z > 25 { u = 51 - z; }
+                let d: usize = 25 - u;
+                let mut axle: usize = 22;
+                if x >= 55 { axle = 88; }
+                let mut wx: usize = 0;
+                if x > axle { wx = x - axle; } else { wx = axle - x; }
+                let mut wy: usize = 0;
+                if y > 10 { wy = y - 10; } else { wy = 10 - y; }
+                let radius: usize = wx * wx + wy * wy;
+                let mut arch: usize = radius;
+                if y < 10 { arch = wx * wx; }
+
+                // The fascia wraps around the corners more sharply than the tail.
+                let mut nose: usize = 1;
+                if d >= 9 { nose = 2; }
+                if d >= 13 { nose = 3; }
+                if d >= 16 { nose = 4; }
+                if d >= 18 { nose = 5; }
+                if d >= 20 { nose = 6; }
+                if d >= 21 { nose = 7; }
+                if d >= 22 { nose = 8; }
+                if d >= 23 { nose = 10; }
+                let mut tail: usize = 109;
+                if d >= 12 { tail = 108; }
+                if d >= 17 { tail = 107; }
+                if d >= 20 { tail = 106; }
+                if d >= 22 { tail = 104; }
+                if d >= 23 { tail = 102; }
+
+                // Long bonnet, high rear deck, and shoulders over the wheel wells.
+                let mut deck: usize = 12 + (x + 1) / 3;
+                if x > 10 { deck = 15 + (x - 9) / 5; }
+                if x >= 24 { deck = 18; }
+                if x >= 33 { deck = 19; }
+                if x >= 58 { deck = 20; }
+                if x >= 71 { deck = 21; }
+                if x >= 81 { deck = 22; }
+                if x >= 99 { deck = 21; }
+                if x >= 106 { deck = 20; }
+                let mut swell: usize = 0;
+                if wx < 18 {
+                    if x < 55 { swell = (19 - wx) / 3; }
+                    if x >= 55 { swell = (18 - wx) / 5; }
+                }
+                let mut top: usize = deck;
+                if d > 10 && d < 17 { top = top + ((d - 10) * swell + 3) / 7; }
+                if d >= 17 { top = top + swell; }
+                if d == 21 { top = top - 1; }
+                if d == 22 { top = top - 2; }
+                if d == 23 { top = top - 3; }
+                if d >= 24 { top = top - 4; }
+                if wx <= 13 && d >= 17 && top < 23 && wx <= 5 { top = 23; }
+                let mut side: usize = 2;
+                if x >= 36 && x <= 73 { side = 3; }
+                if x >= 42 && x <= 68 && y < 13 && y > 5 { side = 4; }
+                if y < 7 && wx > 13 { side = side + 1; }
+                if arch >= 127 && arch < 158 && y >= 5 { side = 1; }
+
+                // Paint and the reflected highlight that follows the upper crease.
+                if x >= nose && x <= tail && u >= side && y >= 4 && y <= top {
+                    c = 0x0952c5;
+                    if y <= 12 { c = 0x073c9d; }
+                    if y <= 7 { c = 0x082e76; }
+                    if y == 4 { c = 0x101b30; }
+                    if y + 4 >= top { c = 0x0968e0; }
+                    if y == top { c = 0x1177e8; }
+                    if d >= 16 && d <= 20 && y == top { c = 0x288dff; }
+                    if d == 20 && y == top { c = 0x6ac4ff; }
+                    if d >= 21 && y == top { c = 0x258cf8; }
+                    if d >= 22 && y + 2 == top { c = 0x1491ff; }
+                    if d >= 21 && y + 3 == top { c = 0x0447a8; }
+                    if d >= 15 && d <= 16 && y == top && wx < 17 { c = 0x0a61c6; }
+                    if d >= 1 && d <= 4 && y >= 5 {
+                        c = 0xffdc75;
+                        if y == top { c = 0xffed9a; }
+                        if d == 4 && y == top { c = 0xfff5bb; }
+                        if y <= 6 { c = 0xe1a743; }
+                    }
+
+                    // Rising waist, shut lines, flush handle and the side brake duct.
+                    if x > 34 && x < 77 && d >= 20 {
+                        if y >= 7 && y <= 15 && x >= 42 && x + y <= 82 {
+                            c = 0x0849ba;
+                            if y + 3 <= 15 { c = 0x073b98; }
+                            if y == 8 + (x - 42) / 8 { c = 0x0a54bb; }
+                            if y < 8 + (x - 42) / 8 { c = 0x082c68; }
+                        }
+                        if y >= 7 && y <= 18 {
+                            let mut seam: usize = 40;
+                            if y < 11 { seam = 42; }
+                            if y >= 16 { seam = 41; }
+                            if x == seam || x == 60 + y / 2 { c = 0x061c4c; }
+                            if y == 7 && x >= 42 && x <= 63 { c = 0x08295d; }
+                        }
+                        if y == 16 && x >= 62 && x <= 66 { c = 0x092651; }
+                        if y == 17 && x >= 63 && x <= 66 { c = 0x58aefa; }
+                        if x > 60 + y / 2 && x <= 74 && y >= 8 && y <= 16 {
+                            c = 0x072658;
+                            if x > 61 + y / 2 && x < 74 { c = 0x08121e; }
+                            if x == 74 || y == 16 { c = 0x187af0; }
+                            if (y == 11 || y == 13) && x >= 69 && x < 74 { c = 0x264462; }
+                        }
+                        if x >= 35 && x <= 39 && y >= 11 && y <= 14 {
+                            c = 0x081b36;
+                            if y == 13 || y == 11 { c = 0x2461a0; }
+                        }
+                    }
+
+                    // Recessed bonnet vents, with slanted louvers.
+                    if x >= 17 && x <= 31 && y == top {
+                        let louver: usize = 8 + (31 - x) / 5;
+                        if d == louver || d == louver + 4 { c = 0x3d9eff; }
+                        if d > louver && d < louver + 4 && x >= 19 && x <= 29 {
+                            c = 0x062356;
+                            if (x + d / 2) % 3 == 0 { c = 0x1267cf; }
+                        }
+                    }
+                    if x >= 7 && x <= 35 && y == top && d == 6 + x / 13 { c = 0x2a92ff; }
+
+                    // Tapered central intake and the two inset corner scoops.
+                    if x <= nose + 2 {
+                        if y >= 5 && y <= 10 && d <= 8 + (10 - y) / 2 {
+                            c = 0x06101d;
+                            if (y + d) % 2 == 0 { c = 0x18293b; }
+                            if y == 5 || y == 10 { c = 0x071426; }
+                        }
+                        if y >= 6 && y <= 10 && d >= 13 && d <= 19 {
+                            c = 0x060f1f;
+                            if y == 7 || y == 9 { c = 0x233549; }
+                            if d == 13 && y <= 7 { c = 0x0a59bf; }
+                            if d == 19 && y >= 9 { c = 0x0f69cb; }
+                        }
+                        if y == 5 && d >= 12 && d <= 20 { c = 0x1578e5; }
+                        if y == 11 && d <= 8 { c = 0x1977eb; }
+                    }
+
+                    // Swept glass lamp pods with an icy double blade.
+                    if d >= 11 && d <= 21 && x <= nose + 4 && y + 2 >= top {
+                        c = 0x081a33;
+                        if x == nose && y + 1 == top && d >= 12 && d <= 20 { c = 0xc8faff; }
+                        if y == top && d >= 12 && d <= 20 {
+                            if x == nose { c = 0xf9ffff; }
+                            if x == nose + 1 { c = 0x5198cf; }
+                            if x == nose + 2 && d % 3 != 0 { c = 0xd9faff; }
+                            if d == 20 && x <= nose + 3 { c = 0xf9ffff; }
+                        }
+                        if d == 21 && x <= nose + 1 && y == top { c = 0xffae32; }
+                    }
+
+                    // Smoked rear fascia, segmented tail lamps and reverse lights.
+                    if x + 2 >= tail {
+                        if y >= 14 && y <= 18 && d <= 21 {
+                            c = 0x081324;
+                            if y == 17 && d <= 19 { c = 0xca1229; }
+                            if y >= 15 && y <= 17 && d >= 10 && d <= 20 {
+                                c = 0x710d27;
+                                if (d + y / 2) % 4 <= 1 { c = 0xff2a31; }
+                                if y == 17 { c = 0xff6152; }
+                            }
+                            if y == 15 && d >= 6 && d <= 8 { c = 0xdaf2ff; }
+                        }
+                        if y >= 9 && y <= 11 && d <= 16 {
+                            c = 0x081721;
+                            if (d + y) % 2 == 0 { c = 0x203145; }
+                        }
+                        if y <= 7 && d <= 19 { c = 0x0e1726; }
+                        if y == 8 && d >= 12 && d <= 19 { c = 0xffe186; }
+                    }
+                    if x >= 101 && x <= 104 && d == 23 && y >= 15 && y <= 17 {
+                        c = 0x610f21;
+                        if y == 17 || x == 103 { c = 0xff4244; }
+                    }
+                }
+
+                // Splitter, side blades and underfloor.
+                if y == 3 && d < 18 && x > 7 && x < 107 { c = 0x101826; }
+                if x + 1 >= nose && x <= 12 && d <= 23 && y == 3 {
+                    c = 0x0a1326;
+                    if x + 1 == nose { c = 0x33445c; }
+                    if d >= 11 && x <= nose { c = 0xffe68a; }
+                }
+                if x >= 34 && x <= 76 && u >= 1 && u <= 6 && y >= 3 && y <= 5 {
+                    c = 0x07172c;
+                    if y == 5 { c = 0xffdf78; }
+                    if y == 4 && u == 1 { c = 0x28517d; }
+                }
+                if x >= 65 && x <= 75 && u >= 2 && u <= 4 && y >= 6 && y <= 10 {
+                    if x >= 65 + (y - 6) * 2 && x <= 69 + (y - 6) * 2 { c = 0xffe992; }
+                    if x > 69 + (y - 6) * 2 { c = 0x104197; }
+                }
+                if x >= 101 && x <= 109 && d <= 19 && y == 3 {
+                    c = 0x101b2c;
+                }
+                if x >= 106 && x <= 110 && d <= 9 && d % 4 == 1 && y >= 2 && y <= 6 { c = 0x2c3b55; }
+                if x >= 106 && x <= 109 && d >= 10 && d <= 20 && y >= 4 && y <= 7 {
+                    c = 0x070f20;
+                    if d >= 11 && d <= 19 && d != 15 {
+                        c = 0x728eaa;
+                        if y == 7 { c = 0xdaefff; }
+                        if y == 4 { c = 0x34507b; }
+                        if (d == 12 || d == 13 || d == 17 || d == 18) && y >= 5 && y <= 6 { c = 0x030818; }
+                    }
+                }
+
+                // Rolled wheel lips, dark inner arch and separate round tires.
+                if u <= 9 && y >= 4 && arch >= 127 && arch < 158 && u >= 1 {
+                    c = 0x0a54ba;
+                    if arch > 139 { c = 0x339aff; }
+                    if y < 9 { c = 0x06358d; }
+                }
+                if u <= 10 && arch < 127 {
+                    c = 0;
+                    if u >= 9 && y >= 4 { c = 0x040914; }
+                    if radius <= 110 && u >= 2 {
+                        c = 0x121923;
+                        if radius > 90 { c = 0x222c3a; }
+                        if radius > 97 && u >= 3 && (u == 4 || u == 7 || (wx + wy + u) % 5 == 1) { c = 0x090f1c; }
+                        if radius <= 75 { c = 0x060d19; }
+                        if radius <= 65 {
+                            c = 0x344259;
+                            if u == 2 { c = 0x90a8c3; }
+                            if u == 2 && y > 10 { c = 0xdce9f8; }
+                            if radius <= 49 {
+                                c = 0;
+                                if u >= 4 { c = 0x080f1b; }
+                                if u >= 4 && radius <= 39 {
+                                    c = 0x39465b;
+                                    if (x + 2 * y) % 4 == 1 { c = 0x182235; }
+                                }
+                                if u == 3 && wx >= 4 && wy <= 3 && x > axle { c = 0xffc73c; }
+                                let mut spoke: usize = 0;
+                                if y >= 12 && y <= 14 && wx == 0 { spoke = 1; }
+                                if y >= 14 && y <= 15 && wx == 1 { spoke = 1; }
+                                if y >= 15 && wx == 2 { spoke = 1; }
+                                if y == 11 && wx <= 4 { spoke = 1; }
+                                if y == 10 && wx <= 2 { spoke = 1; }
+                                if wx >= 4 && y == 10 { spoke = 1; }
+                                if wx >= 4 && y == 11 + (wx - 2) / 2 { spoke = 1; }
+                                if y < 10 && wy <= 4 && wx == (wy + 1) / 2 { spoke = 1; }
+                                if wy >= 4 && y < 10 && wx == 2 { spoke = 1; }
+                                if y == 6 && wx >= 3 && wx <= 4 { spoke = 1; }
+                                if y == 5 && wx >= 4 && wx <= 5 { spoke = 1; }
+                                if spoke == 1 {
+                                    c = 0x8799ae;
+                                    if u == 2 { c = 0xeff7ff; }
+                                    if u == 2 && y < 10 { c = 0xb5cadb; }
+                                }
+                                if radius <= 5 { c = 0xaabfd3; }
+                                if radius <= 2 { c = 0x132030; }
+                                if radius <= 1 { c = 0xffdf6c; }
+                                if radius == 0 { c = 0x8c5523; }
+                            }
+                        }
+                    }
+                }
+
+                // A curved canopy with an inset windshield, side glass and backlight.
+                if y >= 19 && y <= 35 {
+                    let h: usize = y - 19;
+                    let mut span: usize = 19 - (h + 1) / 4;
+                    if h > 11 { span = span - (h - 11) * (h - 11) / 6; }
+                    let front: usize = 35 + h * 5 / 4 + d * d / 55;
+                    let back: usize = 98 - h * 5 / 3 - d * d / 56;
+                    if d <= span && x >= front && x <= back && y >= deck {
+                        c = 0x0962d3;
+                        if d + 1 >= span { c = 0x268cf8; }
+                        if y >= 33 {
+                            c = 0x177fec;
+                            if d + 1 >= span { c = 0x4ba8ff; }
+                            if d >= 1 && d <= 4 { c = 0xffed9e; }
+                        }
+                        if y <= 32 && y >= 20 {
+                            if d + 2 <= span {
+                                c = 0x0b1b33;
+                                if y >= 23 { c = 0x112b48; }
+                                if y >= 27 { c = 0x1e4166; }
+                                if y >= 30 { c = 0x315b80; }
+                                if d + 2 == span || y == 20 || y == 32 { c = 0x061427; }
+                                if d + 3 == span && y >= 23 && y <= 31 { c = 0x73b6db; }
+                                if y >= 24 && y <= 31 && d + h / 2 >= 14 && d + h / 2 <= 16 { c = 0x376b93; }
+                                if y == 30 && d <= 5 { c = 0x284b6d; }
+                                if x >= 75 && y % 3 == 0 { c = 0x173554; }
+                            }
+                            if d + 1 >= span && x >= front + 2 && x + 4 <= back && y >= 21 && 15 * (y - 21) + 54 >= x {
+                                c = 0x071a30;
+                                if y >= 24 { c = 0x112c49; }
+                                if y >= 27 { c = 0x214465; }
+                                if x + h >= 66 && x + h <= 69 { c = 0x335f82; }
+                                if x + h == 71 || x + h == 87 { c = 0x396d94; }
+                                if x == front + 2 || y == 32 || x + 4 == back || x == 68 || x == 69 { c = 0x050e20; }
+                                if y == 21 || 15 * (y - 21) + 54 < x + 15 { c = 0x0a1423; }
+                            }
+                        }
+                    }
+                }
+
+                // Cantilever mirrors and a two-pedestal wing.
+                if x >= 43 && x <= 45 && u >= 3 && u <= 7 && y >= 21 && y <= 22 { c = 0x0a1931; }
+                if x >= 42 && x <= 46 && u <= 4 && y >= 22 && y <= 24 {
+                    if x + u >= 43 && y + u >= 23 {
+                        c = 0xffe88b;
+                        if y == 22 { c = 0x0b244c; }
+                        if x == 46 && u >= 1 && u <= 3 && y == 23 { c = 0x91bcd3; }
+                    }
+                }
+                if x >= 101 && x <= 104 && d >= 12 && d <= 13 && y >= 21 && y <= 25 { c = 0x0a1b34; }
+                if x >= 102 && x <= 107 && d <= 22 && y == 26 {
+                    c = 0x116cdf;
+                    if x == 102 { c = 0x48adff; }
+                    if x == 107 { c = 0x0b397d; }
+                    if d >= 1 && d <= 4 { c = 0xffed9b; }
+                }
+                if x >= 101 && x <= 108 && d == 22 && y >= 25 && y <= 27 {
+                    c = 0xffe992;
+                    if y == 25 { c = 0x123561; }
+                }
+                voxels.extend_from_slice(&c.to_le_bytes());
+                x += 1;
+            }
+            z += 1;
+        }
+        y += 1;
+    }
+    io::stdout().write_all(&voxels).unwrap();
+}

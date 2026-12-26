@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxel Garage · Six blue coupes</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap bar">
+<div class="brand"><img src="mark.svg" alt="" width="34" height="34">Voxel Garage</div>
+<span class="engine">GPT-6.3 Astra</span>
+<div class="tools"><button class="flat" id="about" data-icon="info">Test setup</button>
+<a class="dark btn" id="all" data-icon="download" href="builds.zip" download="voxel-garage-six.zip">Download all</a></div>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div><h1>Six blue coupes</h1><p>One prompt, six independent builds. <button class="link" id="brief">View prompt <span data-icon="arrow"></span></button></p></div>
+<div class="tools cameraTools">
+<button class="flat" data-icon="link" aria-pressed="true" id="sync">Cameras linked</button>
+<button class="btn" data-icon="play" aria-pressed="false" id="spin">Auto-rotate</button>
+</div>
+</section>
+<section id="panels" aria-label="Models" aria-live="polite"></section>
+<p id="loader" role="status">Loading 3D models…</p>
+<div class="controlRow">
+<div id="views" aria-label="Camera angle" role="group">
+<button data-angle="hero" aria-pressed="true" data-icon="cube">3/4 view</button><button data-angle="front">Front</button><button data-angle="side">Side</button><button data-angle="rear">Rear</button><button data-angle="top">Top</button>
+</div>
+<div class="stepper"><button data-icon="minus" aria-label="Zoom out" title="Zoom out" id="out"></button><output id="scale">100%</output><button data-icon="plus" aria-label="Zoom in" title="Zoom in" id="in"></button></div>
+<button id="reset" class="square" aria-label="Reset cameras" title="Reset cameras" data-icon="reset"></button>
+</div>
+<div class="hint" data-icon="drag">Drag to orbit <i></i> Scroll to zoom <i></i> Double-click to expand</div>
+<section class="details perf">
+<div class="sectionHead"><h2>Speed comparison</h2><a href="measurements.csv" download>Save CSV</a></div>
+<p>Each program starts, computes 221,312 cells and writes a 1.69 MiB grid. Medians of 36 fresh runs per car on one logical CPU, after six warm-ups. Lower is faster.</p>
+<div class="scroll"><table><thead><tr><th>Language</th><th>Agent time</th><th>Own car</th><th>Same car</th><th>Same car · middle 50%</th><th>Code tokens</th></tr></thead><tbody id="timings"></tbody></table></div>
+<div id="controlBox"><a href="control.png" target="_blank" rel="noopener"><img src="control.png" width="190" alt="Inspect the reference car at four angles"></a><div><h3>Same car, byte for byte</h3><p>One set of geometry rules translated into all six languages. Every run returned identical bytes. The six agent designs above vary in complexity. Agent time includes thinking, coding, checks and revisions.</p><p id="proc"></p></div></div>
+</section>
+<section class="details">
+<button id="toggleDetails" aria-expanded="false" aria-controls="dataTable"><span data-icon="chart">Agent usage and geometry</span><span class="disclosure" data-icon="chevron"></span></button>
+<div id="dataTable" hidden><div class="scroll"><table><thead><tr><th>Language</th><th>Input</th><th>Cached input</th><th>Output</th><th>Reasoning</th><th>Input + output</th><th>Builds passed</th><th>Voxels</th></tr></thead><tbody id="dataRows"></tbody></table></div>
+<p>Each agent’s output includes its reasoning, tool calls, edits and replies. Input includes cached tokens. Code tokens count only the final model logic with o200k_base. Each agent had one run, so the numbers also reflect design choices and revisions.</p></div>
+</section>
+</main>
+<dialog id="popup"><header><h2 id="popupTitle"></h2><button class="square" data-icon="x" aria-label="Close" id="close"></button></header><div id="inside"></div></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
+
+

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+node_modules/
+.viewer/
+verify-*/
+film/renders/
+film/*.mp4
+film/frame-*.png
+film/final-*.png
+desktop.png
+mobile.png
